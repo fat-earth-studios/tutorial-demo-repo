@@ -11,7 +11,7 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_ajanc")
 
-[node name="AbilityIcon" parent="." unique_id=1703913412 instance=ExtResource("1_npj2h")]
+[node name="AbilityIcon1" parent="." unique_id=1703913412 instance=ExtResource("1_npj2h")]
 layout_mode = 0
 offset_top = 13.0
 offset_right = 24.0

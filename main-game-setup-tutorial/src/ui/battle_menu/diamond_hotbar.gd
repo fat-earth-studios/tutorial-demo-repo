@@ -7,7 +7,7 @@ signal ability_selected(ability_name : StringName)
 
 func _ready() -> void:
 	for icon : AbilityIcon in icon_list:
-		icon.action_started.connect(_on_ability_icon_action.bind(icon))
+		icon.action_selected.connect(_on_ability_icon_action.bind(icon))
 
 func _on_ability_icon_action(icon_selected : AbilityIcon) -> void:
 	# Emit signal with chosen ability

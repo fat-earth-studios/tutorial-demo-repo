@@ -1,11 +1,11 @@
 class_name AbilityIcon
 extends Control
 
-signal action_started
+signal action_selected
 
 @export var ability_name : StringName
 @export var ability_texture : Texture2D = null
-@export var cooldown_time   : float = 5.0
+@export var cooldown_time   : float = 2.5
 
 var _is_on_cooldown : bool = false
 var _ability_flash_tween : Tween = null
@@ -43,7 +43,7 @@ func _gui_input(event: InputEvent) -> void:
 func try_start_action() -> void:
 	if not _is_on_cooldown:
 		#start_action()
-		action_started.emit()
+		action_selected.emit()
 
 func start_action() -> void:
 	_play_use_ability_flash()

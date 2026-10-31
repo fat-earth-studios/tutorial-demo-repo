@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://bmmdnypq2jn02" path="res://src/levels/level_objects/bonfire/bonfire.tscn" id="9_1tfd6"]
 [ext_resource type="Texture2D" uid="uid://d3uk7k6o7r1cl" path="res://assets/art/enemies/inndour_sheet.png" id="10_4ku8y"]
 [ext_resource type="PackedScene" uid="uid://ujy6oai7k12d" path="res://tools/arena_zone_marker.tscn" id="12_vrqkl"]
-[ext_resource type="PackedScene" uid="uid://c4qdi5yye4aeq" path="res://src/debug/tools/battleground_capture.tscn" id="13_cotls"]
 
 [sub_resource type="Gradient" id="Gradient_507rp"]
 offsets = PackedFloat32Array(0.19620253, 0.56299216, 0.71653545)
@@ -229,9 +228,3 @@ color = Color(0.42672014, 0.42672014, 0.42672014, 1)
 
 [node name="ArenaZoneMarker" parent="." unique_id=1656278999 instance=ExtResource("12_vrqkl")]
 position = Vector2(224, 184)
-
-[node name="BattlegroundCapture" parent="." unique_id=1558490770 node_paths=PackedStringArray("battle_area_center", "hide_during_capture") instance=ExtResource("13_cotls")]
-capture_size = Vector2i(480, 224)
-output_path = "user://battle_ground_beach.png"
-battle_area_center = NodePath("../ArenaZoneMarker")
-hide_during_capture = [NodePath("../LevelObjects"), NodePath("../Environment")]

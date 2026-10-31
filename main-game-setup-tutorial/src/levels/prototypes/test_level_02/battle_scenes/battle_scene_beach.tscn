@@ -1,26 +1,27 @@
-[gd_scene format=3 uid="uid://bfvej3a70k5dd"]
+[gd_scene format=4 uid="uid://bfvej3a70k5dd"]
 
 [ext_resource type="Texture2D" uid="uid://c6diady764nkh" path="res://assets/art/world/battle_scenes/mountaintop_battleground_sky.png" id="1_ysqx2"]
 [ext_resource type="Shader" uid="uid://bfkx21s1mu6wb" path="res://src/levels/prototypes/test_level_02/battle_scenes/battle_scene_projection_transition.gdshader" id="2_6g2ti"]
+[ext_resource type="TileSet" uid="uid://6hqjjt254g6r" path="res://assets/art/world/tilesets/data/ground_tiles.tres" id="2_rhmg2"]
 [ext_resource type="Texture2D" uid="uid://cag8b48iq6gh7" path="res://assets/art/world/battle_scenes/beach_zone/battle_ground_beach_v2.png" id="3_neshf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cotls"]
 shader = ExtResource("2_6g2ti")
 shader_parameter/rect_size_px = Vector2(480, 224)
 shader_parameter/center_x_px = 240.0
-shader_parameter/source_far_y_px = 24.0
-shader_parameter/source_near_y_px = 224.0
+shader_parameter/source_far_y_px = 53.0
+shader_parameter/source_near_y_px = 206.0
 shader_parameter/pixel_snap = true
 shader_parameter/transition = 1.0
-shader_parameter/target_far_y_px = 58.0
+shader_parameter/target_far_y_px = 70.0
 shader_parameter/target_near_y_px = 212.0
 shader_parameter/target_bottom_y_px = 360.0
-shader_parameter/far_width_scale = 0.6999999899416001
+shader_parameter/far_width_scale = 0.6899999901651199
 shader_parameter/near_width_scale = 1.13999998010672
 shader_parameter/bottom_width_scale = 1.2
 shader_parameter/depth_curve = 0.9
 shader_parameter/target_center_offset_x_px = 0.0
-shader_parameter/edge_softness_px = 6.25
+shader_parameter/edge_softness_px = 3.75
 
 [sub_resource type="Environment" id="Environment_6g2ti"]
 background_mode = 3
@@ -47,6 +48,11 @@ stretch_mode = 2
 
 [node name="BattleArena" type="Node2D" parent="." unique_id=581316059]
 
+[node name="TileMapLayer" type="TileMapLayer" parent="BattleArena" unique_id=1582391778]
+position = Vector2(0, -13)
+tile_map_data = PackedByteArray("AAAEAAIAAQACAAQAAAAEAAMAAQABAAcAAAAFAAMAAQACAAcAAAAGAAMAAQADAAcAAAAHAAMAAQADAAcAAAAIAAMAAQAEAAcAAAAFAAIAAQACAAQAAAAGAAIAAQACAAQAAAAHAAIAAQACAAQAAAAIAAIAAQADAAQAAAAJAAEAAQADAAUAAAAIAAEAAQADAAQAAAAHAAEAAQACAAQAAAAGAAEAAQACAAQAAAAFAAEAAQACAAQAAAAEAAEAAQABAAQAAAAJAAAAAQADAAMAAAAIAAAAAQACAAIAAAAHAAAAAQACAAIAAAAGAAAAAQACAAIAAAAFAAAAAQACAAIAAAAEAAAAAQABAAMAAAAEAP//AQAAAAcAAAAFAP//AQAAAAcAAAAGAP//AQAAAAcAAAAHAP//AQAAAAcAAAAIAP//AQAAAAcAAAAJAP//AQAAAAcAAAA=")
+tile_set = ExtResource("2_rhmg2")
+
 [node name="ArenaGround" type="TextureRect" parent="BattleArena" unique_id=1976121400]
 material = SubResource("ShaderMaterial_cotls")
 clip_contents = true
@@ -69,3 +75,8 @@ offset_top = -16.0
 offset_right = 320.0
 offset_bottom = 164.0
 border_color = Color(0, 1, 0.16666651, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1524794368]
+position = Vector2(0, -16)
+anchor_mode = 0
+zoom = Vector2(2, 2)
