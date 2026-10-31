@@ -18,3 +18,5 @@ mono_crash.*.json
 # Backup of old Godot Versions
 main_game_setup_tutorial_(4.6)/
 
+# Local playground
+main-game-setup-tutorial/zsandbox/

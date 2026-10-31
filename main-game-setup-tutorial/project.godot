@@ -51,7 +51,8 @@ enabled=PackedStringArray("res://addons/script-ide/plugin.cfg")
 folder_colors={
 "res://assets/": "blue",
 "res://assets/remove_TEMPORARY/": "red",
-"res://src/debug/": "yellow"
+"res://src/debug/": "yellow",
+"res://zsandbox/": "yellow"
 }
 
 [gui]
