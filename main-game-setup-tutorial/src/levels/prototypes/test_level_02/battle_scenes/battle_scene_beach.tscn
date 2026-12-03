@@ -1,27 +1,52 @@
 [gd_scene format=4 uid="uid://bfvej3a70k5dd"]
 
+[ext_resource type="Script" uid="uid://c0n62jj1swq0s" path="res://src/levels/prototypes/test_level_02/battle_scenes/battle_scene_beach.gd" id="1_rhmg2"]
 [ext_resource type="Texture2D" uid="uid://c6diady764nkh" path="res://assets/art/world/battle_scenes/mountaintop_battleground_sky.png" id="1_ysqx2"]
 [ext_resource type="Shader" uid="uid://bfkx21s1mu6wb" path="res://src/levels/prototypes/test_level_02/battle_scenes/battle_scene_projection_transition.gdshader" id="2_6g2ti"]
 [ext_resource type="TileSet" uid="uid://6hqjjt254g6r" path="res://assets/art/world/tilesets/data/ground_tiles.tres" id="2_rhmg2"]
-[ext_resource type="Texture2D" uid="uid://cag8b48iq6gh7" path="res://assets/art/world/battle_scenes/beach_zone/battle_ground_beach_v2.png" id="3_neshf"]
+[ext_resource type="Texture2D" uid="uid://dcymoadr240f0" path="res://assets/art/world/battle_scenes/beach_zone/battle_ground_BEACH_LARGE.png" id="5_rhmg2"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cotls"]
+[sub_resource type="Gradient" id="Gradient_8qnx8"]
+offsets = PackedFloat32Array(0.19620253, 0.33966243, 0.6772152)
+colors = PackedColorArray(1, 1, 1, 1, 0.13157904, 0.13157904, 0.13157904, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rhmg2"]
+gradient = SubResource("Gradient_8qnx8")
+width = 256
+height = 128
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5131579, 0)
+fill_to = Vector2(1, 0.55263156)
+
+[sub_resource type="Gradient" id="Gradient_5gdp1"]
+offsets = PackedFloat32Array(0, 0.6740506)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m06o5"]
+gradient = SubResource("Gradient_5gdp1")
+width = 160
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lyebn"]
 shader = ExtResource("2_6g2ti")
-shader_parameter/rect_size_px = Vector2(480, 224)
-shader_parameter/center_x_px = 240.0
-shader_parameter/source_far_y_px = 53.0
-shader_parameter/source_near_y_px = 206.0
+shader_parameter/rect_size_px = Vector2(640, 360)
+shader_parameter/center_x_px = 320.0
+shader_parameter/source_far_y_px = 22.0
+shader_parameter/source_near_y_px = 279.0
 shader_parameter/pixel_snap = true
 shader_parameter/transition = 1.0
-shader_parameter/target_far_y_px = 70.0
-shader_parameter/target_near_y_px = 212.0
-shader_parameter/target_bottom_y_px = 360.0
-shader_parameter/far_width_scale = 0.6899999901651199
-shader_parameter/near_width_scale = 1.13999998010672
-shader_parameter/bottom_width_scale = 1.2
-shader_parameter/depth_curve = 0.9
+shader_parameter/target_far_y_px = 117.0
+shader_parameter/target_near_y_px = 247.0
+shader_parameter/target_bottom_y_px = 292.0
+shader_parameter/far_width_scale = 0.67999999038864
+shader_parameter/near_width_scale = 1.16
+shader_parameter/bottom_width_scale = 0.95999998413008
+shader_parameter/depth_curve = 0.8999999854712
 shader_parameter/target_center_offset_x_px = 0.0
-shader_parameter/edge_softness_px = 3.75
+shader_parameter/edge_softness_px = 1.5
 
 [sub_resource type="Environment" id="Environment_6g2ti"]
 background_mode = 3
@@ -32,6 +57,8 @@ adjustment_enabled = true
 adjustment_contrast = 1.1
 
 [node name="BattleSceneBeach" type="Node2D" unique_id=950893968]
+script = ExtResource("1_rhmg2")
+metadata/_edit_horizontal_guides_ = [180.0, 32.0]
 
 [node name="Backdrop" type="Node2D" parent="." unique_id=1324813630]
 
@@ -46,19 +73,46 @@ texture = ExtResource("1_ysqx2")
 expand_mode = 1
 stretch_mode = 2
 
+[node name="Sun" type="Polygon2D" parent="Backdrop" unique_id=186858569]
+visible = false
+self_modulate = Color(1.8247963, 1.8247963, 0, 1)
+light_mask = 0
+position = Vector2(102, 34)
+antialiased = true
+polygon = PackedVector2Array(-7, 9, -14, 3, -13, -1, -12, -3, -10, -6, -7, -8, -4, -9, 0, -9.5, 4, -9, 7, -8, 10, -6, 12, -3, 13, -1, 14, 3, 10, 9)
+
+[node name="PointLight2D" type="PointLight2D" parent="Backdrop/Sun" unique_id=1770662851]
+position = Vector2(0, -7)
+scale = Vector2(0.24, 1)
+color = Color(1.825, 1.622, 0, 1)
+range_z_min = 0
+range_z_max = 0
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_rhmg2")
+offset = Vector2(0, 64)
+height = 2.0
+
+[node name="PointLight2D2" type="PointLight2D" parent="Backdrop/Sun" unique_id=1910427880]
+position = Vector2(-1, -6.999996)
+scale = Vector2(0.76875, 0.609375)
+color = Color(1.8247963, 0.7068057, 0, 1)
+range_item_cull_mask = 4
+texture = SubResource("GradientTexture2D_m06o5")
+height = 1.0
+
 [node name="BattleArena" type="Node2D" parent="." unique_id=581316059]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="BattleArena" unique_id=1582391778]
-position = Vector2(0, -13)
-tile_map_data = PackedByteArray("AAAEAAIAAQACAAQAAAAEAAMAAQABAAcAAAAFAAMAAQACAAcAAAAGAAMAAQADAAcAAAAHAAMAAQADAAcAAAAIAAMAAQAEAAcAAAAFAAIAAQACAAQAAAAGAAIAAQACAAQAAAAHAAIAAQACAAQAAAAIAAIAAQADAAQAAAAJAAEAAQADAAUAAAAIAAEAAQADAAQAAAAHAAEAAQACAAQAAAAGAAEAAQACAAQAAAAFAAEAAQACAAQAAAAEAAEAAQABAAQAAAAJAAAAAQADAAMAAAAIAAAAAQACAAIAAAAHAAAAAQACAAIAAAAGAAAAAQACAAIAAAAFAAAAAQACAAIAAAAEAAAAAQABAAMAAAAEAP//AQAAAAcAAAAFAP//AQAAAAcAAAAGAP//AQAAAAcAAAAHAP//AQAAAAcAAAAIAP//AQAAAAcAAAAJAP//AQAAAAcAAAA=")
+visible = false
+tile_map_data = PackedByteArray("AAAGAAEAAQACAAYAAAAHAAEAAQACAAYAAAAIAAEAAQACAAYAAAAJAAEAAQACAAYAAAAKAAEAAQADAAYAAAALAAEAAQACAAUAAAALAP//AQADAAQAAAALAAAAAQADAAQAAAAKAAAAAQACAAQAAAAJAAAAAQACAAQAAAAIAAAAAQACAAQAAAAHAAAAAQACAAQAAAAGAAAAAQACAAQAAAAFAAEAAQABAAYAAAAFAAAAAQABAAQAAAAEAAEAAQABAAYAAAAEAAAAAQABAAQAAAAEAP//AQABAAQAAAAEAP7/AQABAAQAAAALAP7/AQADAAQAAAAFAP//AQACAAQAAAAGAP//AQACAAQAAAAHAP//AQACAAQAAAAIAP//AQACAAQAAAAJAP//AQACAAQAAAAKAP//AQACAAQAAAAKAP7/AQACAAQAAAAJAP7/AQACAAQAAAAIAP7/AQACAAQAAAAHAP7/AQACAAQAAAAGAP7/AQACAAQAAAAFAP7/AQACAAQAAAAMAAEAAQADAAQAAAAMAAAAAQADAAQAAAAMAP//AQADAAQAAAAMAP7/AQADAAQAAAANAAEAAQADAAQAAAANAAAAAQADAAQAAAANAP//AQADAAQAAAANAP7/AQADAAQAAAADAAEAAQABAAQAAAADAAAAAQABAAQAAAADAP//AQABAAQAAAADAP7/AQABAAQAAAACAAAAAQABAAQAAAACAP//AQABAAQAAAACAP7/AQABAAQAAAACAAEAAQABAAUAAAA=")
 tile_set = ExtResource("2_rhmg2")
 
 [node name="ArenaGround" type="TextureRect" parent="BattleArena" unique_id=1976121400]
-material = SubResource("ShaderMaterial_cotls")
-clip_contents = true
+light_mask = 7
+material = SubResource("ShaderMaterial_lyebn")
 offset_right = 320.0
 offset_bottom = 180.0
-texture = ExtResource("3_neshf")
+texture = ExtResource("5_rhmg2")
 expand_mode = 1
 stretch_mode = 3
 
@@ -77,6 +131,51 @@ offset_bottom = 164.0
 border_color = Color(0, 1, 0.16666651, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1524794368]
-position = Vector2(0, -16)
 anchor_mode = 0
 zoom = Vector2(2, 2)
+
+[node name="DebugUI" type="CanvasLayer" parent="." unique_id=252778561]
+
+[node name="MarginContainer" type="MarginContainer" parent="DebugUI" unique_id=780369887]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DebugUI/MarginContainer" unique_id=1091166338]
+layout_mode = 2
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DebugUI/MarginContainer/HBoxContainer" unique_id=1899122414]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="ButtonPlay" type="Button" parent="DebugUI/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1428157505]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Do It Again"
+
+[node name="ButtonReset" type="Button" parent="DebugUI/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1578694091]
+unique_name_in_owner = true
+layout_mode = 2
+text = "RESET"
+
+[node name="ButtonFire" type="Button" parent="DebugUI/MarginContainer/HBoxContainer/VBoxContainer" unique_id=647121647]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "High Blaze"
+expand_icon = true
+
+[node name="ButtonIce" type="Button" parent="DebugUI/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1312279461]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Chill
+"

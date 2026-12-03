@@ -12,6 +12,8 @@ const BATTLE_UI        : String = "uid://crwgde4f1udwl"
 
 var player : Player = null
 
+var boot_data : BootGameData = null
+
 var _current_level  : BaseLevel   = null
 var _current_effect : Node        = null
 var _current_ui     : Control     = null
@@ -32,7 +34,13 @@ var _current_battle : BattleArena
 func _ready() -> void:
 	_init_player()
 
-	load_level(TEST_LEVEL_02)
+	if boot_data and boot_data.starting_level:
+		load_level(boot_data.starting_level)
+	else:
+		push_error("No boot data or invalid starting level received")
+		quit_game()
+
+	#load_level(TEST_LEVEL_03)
 
 
 func _input(event: InputEvent) -> void:
@@ -175,9 +183,11 @@ func load_ui(ui_scene_uid : String) -> void:
 		push_error("Could not instantiate new ui " + ui_scene_uid)
 		return
 
-	_current_ui = new_ui
+	_current_ui = new_ui as Control
+
 
 	_ui_root.add_child(_current_ui)
+
 
 func _unload_current_ui() -> void:
 	if is_instance_valid(_current_ui):
@@ -198,6 +208,8 @@ func start_battle(battle_scene_uid : String) -> void:
 	if not is_instance_valid(_current_battle): #TODO: Look into load_battle_scene returning status
 		push_error("Battle Instance not valid after loading")
 		return
+
+
 
 	load_ui(BATTLE_UI) # FUTURE: Remove Hard Coding
 	if not is_instance_valid(_current_ui):
@@ -245,9 +257,11 @@ func load_battle_scene(battle_scene_uid : String) -> void:
 ## Returns an instantiated Node that has not been added to the scene tree.
 ## The caller owns the returned Node and must either add or free it
 func _instantiate_scene_from_uid(scene_uid : String) -> Node:
-	var scene_packed : PackedScene = (
-			ResourceLoader.load(scene_uid, "PackedScene") as PackedScene
-	)
+	#var scene_packed : PackedScene = (
+			#ResourceLoader.load(scene_uid, "PackedScene") as PackedScene
+	#)
+
+	var scene_packed : PackedScene = load(scene_uid) as PackedScene
 
 	if scene_packed == null:
 		return null

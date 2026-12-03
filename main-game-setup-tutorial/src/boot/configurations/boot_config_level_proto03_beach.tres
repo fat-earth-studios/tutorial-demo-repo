@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BootGameData" format=3 uid="uid://dijwu8l3yxa53"]
+
+[ext_resource type="Script" uid="uid://c5ih3bc6pnbiu" path="res://src/boot/boot_game_data.gd" id="1_8kiad"]
+
+[resource]
+script = ExtResource("1_8kiad")
+starting_level = "uid://be8ai3x7gg6h4"
+metadata/_custom_type_script = "uid://c5ih3bc6pnbiu"

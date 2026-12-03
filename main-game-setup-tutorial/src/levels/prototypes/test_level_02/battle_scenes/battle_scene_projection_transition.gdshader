@@ -231,18 +231,14 @@ void fragment() {
 			transition_progress
 		);
 		float sample_x_px = center_x_px;
-		sample_x_px += (
-			destination_px.x - current_center_x_px
-		) / row_width_scale;
+		sample_x_px += (destination_px.x - current_center_x_px) / row_width_scale;
 
 		vec2 sample_px = vec2(sample_x_px, source_y_px);
-		float source_bounds_alpha = texture_bounds_mask(
-			sample_px,
-			texture_size_px
-		);
+		float source_bounds_alpha = texture_bounds_mask(sample_px, texture_size_px);
 
 		vec2 lookup_px = sample_px;
-		if (pixel_snap) {
+		if (pixel_snap)
+		{
 			lookup_px = floor(lookup_px) + vec2(0.5);
 		}
 		lookup_px = clamp(

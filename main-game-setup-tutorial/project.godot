@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Main Game Setup Tutorial"
 config/version="0.1.0"
-run/main_scene="uid://cap1562eb08js"
+run/main_scene="uid://oj67n34g4h2q"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=240
 boot_splash/image="uid://brie0blplfj2d"
@@ -36,6 +36,7 @@ window/size/window_width_override=2000
 window/size/window_height_override=1200
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
+window/vsync/vsync_mode=0
 window/hdr_2d=true
 
 [editor]
@@ -170,6 +171,5 @@ hotbar_action_4={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-rendering_device/driver.windows="d3d12"
 viewport/hdr_2d=true
 viewport/transparent_background=true

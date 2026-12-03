@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://oj67n34g4h2q"]
+
+[ext_resource type="Script" uid="uid://dgu8pv2qxrqpk" path="res://src/boot/bootstrap.gd" id="1_hevp1"]
+[ext_resource type="Resource" uid="uid://dijwu8l3yxa53" path="res://src/boot/configurations/boot_config_level_proto03_beach.tres" id="2_qm6th"]
+
+[node name="Bootstrap" type="Node" unique_id=53344386]
+script = ExtResource("1_hevp1")
+_boot_game_data = ExtResource("2_qm6th")

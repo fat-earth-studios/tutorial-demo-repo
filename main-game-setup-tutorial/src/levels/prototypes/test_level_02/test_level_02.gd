@@ -3,6 +3,10 @@ extends BaseLevel
 ## PLACEHOLDER: This script and corresponding scene exists only to provide a level for demonstrating the project foundation.
 ## It is not intended as an example of a completed level scene or script.
 
+# DEBUG: Testing preloading scenes for faster swap, update to create a proper reference
+#const BATTLE_SCENE = preload("uid://b144aly8fprew")
+#const BATTLE_UI = preload("uid://crwgde4f1udwl")
+
 ## FUTURE (level): Replace with the actual level implementation.
 
 @onready var player_spawn_marker: PlayerSpawn = $LevelObjects/PlayerSpawn

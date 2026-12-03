@@ -1,28 +1,42 @@
+#@tool
 class_name AbilityIcon
 extends Control
 
 signal action_selected
 
 @export var ability_name : StringName
-@export var ability_texture : Texture2D = null
-@export var cooldown_time   : float = 2.5
+@export var ability_texture : Texture2D:
+	set(value):
+		ability_texture = value
+		if is_node_ready():
+			%AbilityIconTexture.texture = value
+
+@export var cooldown_time   : float = 2.0
 
 var _is_on_cooldown : bool = false
 var _ability_flash_tween : Tween = null
 
 
-@onready var ability_icon: TextureRect = %AbilityIcon
+@onready var ability_icon: TextureRect = %AbilityIconTexture
 @onready var cooldown_progress: TextureProgressBar = %CooldownProgress
+@onready var cooldown_text: Label = $PanelContainer/CooldownText
 
 @onready var ability_use_flash: ColorRect = %AbilityUseFlash
 
-@onready var cooldown_timer: Timer = $CooldownTimer
+@onready var cooldown_timer: Timer = $Components/CooldownTimer
 
 func _ready() -> void:
+	#%AbilityIconTexture.texture = ability_texture
+
+	#if Engine.is_editor_hint():
+		#return
+
 	if ability_texture == null:
 		push_warning("Ability Slot: Does not have a texture")
 	else:
 		ability_icon.texture = ability_texture
+
+	cooldown_text.visible = false
 
 	cooldown_timer.wait_time    = cooldown_time
 	cooldown_progress.max_value = cooldown_time
@@ -31,7 +45,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if _is_on_cooldown:
-		#time_text.text = "%2.1f" % cooldown_timer.time_left
+		cooldown_text.text = "%2.1f" % cooldown_timer.time_left
 		cooldown_progress.value = cooldown_timer.time_left
 
 
@@ -52,6 +66,7 @@ func start_action() -> void:
 func start_cooldown() -> void:
 	_is_on_cooldown = true
 	cooldown_timer.start()
+	cooldown_text.visible = true
 
 func _play_use_ability_flash() -> void:
 	if _ability_flash_tween:
@@ -72,4 +87,4 @@ func _play_use_ability_flash() -> void:
 
 func _on_cooldown_timer_timeout() -> void:
 	_is_on_cooldown = false
-	#time_text.visible = false
+	cooldown_text.visible = false

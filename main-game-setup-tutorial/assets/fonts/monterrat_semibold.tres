@@ -1,0 +1,5 @@
+[gd_resource type="SystemFont" format=3 uid="uid://dakri4qf2ldja"]
+
+[resource]
+font_names = PackedStringArray("Montserrat")
+font_weight = 600
